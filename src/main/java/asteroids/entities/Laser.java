@@ -5,12 +5,11 @@ import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.core.Engine;
 import engine.actors.PhysicObject;
-import engine.actors.Drawable;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-public class Laser extends PhysicObject implements Drawable{
+public class Laser extends PhysicObject {
     private static final int SIZE = 3;
     private static final double LIFE_TIME = 0.6;
 

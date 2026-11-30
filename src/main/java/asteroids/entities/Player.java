@@ -4,7 +4,6 @@ import engine.core.InputHandler;
 
 import engine.data.Vector2;
 import engine.actors.PhysicObject;
-import engine.actors.Drawable;
 import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.geometry.ConvexPolygon;
@@ -13,7 +12,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
-public class Player extends PhysicObject implements Drawable {
+public class Player extends PhysicObject {
     private static final int ROTATION_SPEED = 4;
     private static final double THRUST = 0.17;
 
@@ -89,8 +88,6 @@ public class Player extends PhysicObject implements Drawable {
 
     @Override
     public void onCollision(PhysicObject object) {
-
+        
     }
-
-
 }

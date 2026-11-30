@@ -4,6 +4,8 @@ import engine.geometry.Shape;
 import engine.data.Vector2;
 import engine.systems.Scene;
 
+import java.awt.Graphics2D;
+
 public abstract class ShapeObject extends GameObject {
     
     public final Shape shape;
@@ -17,6 +19,7 @@ public abstract class ShapeObject extends GameObject {
     }
 
     protected abstract Shape shapeInit();
+    public abstract void draw(Graphics2D g2d);
 
     @Override
     public void update() {

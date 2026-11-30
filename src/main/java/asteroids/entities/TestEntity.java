@@ -1,7 +1,6 @@
 package asteroids.entities;
 
 import engine.actors.PhysicObject;
-import engine.actors.Drawable;
 import engine.geometry.Circle;
 import engine.geometry.Shape;
 import engine.systems.Scene;
@@ -9,7 +8,7 @@ import engine.systems.Scene;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-public class TestEntity extends PhysicObject implements Drawable {
+public class TestEntity extends PhysicObject {
 
     private static final Color COLOR = Color.WHITE;
 

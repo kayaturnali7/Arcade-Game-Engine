@@ -2,6 +2,8 @@ package engine.actors;
 
 import engine.systems.Scene;
 
+import java.awt.Graphics2D;
+
 public abstract class GameObject {
 
     public final Scene scene;
@@ -17,11 +19,12 @@ public abstract class GameObject {
         onUpdate();
     }
 
+    public abstract void draw(Graphics2D g2d);
     protected abstract void onUpdate();
     protected abstract void onDestroy();
 
     public boolean isActive(){
-        return active;
+        return active == true;
     }
 
     public void destroy(){

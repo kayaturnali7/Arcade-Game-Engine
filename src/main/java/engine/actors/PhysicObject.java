@@ -3,6 +3,8 @@ package engine.actors;
 import engine.data.Vector2;
 import engine.systems.Scene;
 
+import java.awt.Graphics2D;
+
 public abstract class PhysicObject extends ShapeObject{
 
     public final Vector2 velocity = new Vector2(0,0);
@@ -23,6 +25,7 @@ public abstract class PhysicObject extends ShapeObject{
         shape.update(position, direction);
     }
 
+    public abstract void draw(Graphics2D g2d);
     public abstract void onCollision(PhysicObject object);
 
     public void applyForce(double direction, double magnitude) {

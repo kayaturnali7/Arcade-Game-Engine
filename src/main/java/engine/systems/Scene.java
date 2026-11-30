@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.util.stream.Stream;
 import javax.sound.sampled.Clip;
 
-import engine.actors.Drawable;
 import engine.actors.PhysicObject;
 import engine.actors.GameObject;
 
@@ -26,9 +25,6 @@ public abstract class Scene {
     protected final ArrayList<PhysicObject> physicObjects = new ArrayList<>();
     private final ArrayList<PhysicObject> pendingPhysicObjects = new ArrayList<>();
 
-    protected final ArrayList<Drawable> drawables = new ArrayList<>();
-    private final ArrayList<Drawable> pendingDrawables = new ArrayList<>();
-
     public Scene(){
         initialize();
         onStart();
@@ -39,11 +35,6 @@ public abstract class Scene {
         if(!pendingGameObjects.isEmpty()){
             gameObjects.addAll(pendingGameObjects);
             pendingGameObjects.clear();
-        }
-
-          if(!pendingDrawables.isEmpty()){
-            drawables.addAll(pendingDrawables);
-            pendingDrawables.clear();
         }
 
           if(!pendingPhysicObjects.isEmpty()){
@@ -72,9 +63,6 @@ public abstract class Scene {
 
     public void instantiate(GameObject object){
         pendingGameObjects.add(object);
-        if (object instanceof Drawable){
-            pendingDrawables.add((Drawable) object);
-        }
         if (object instanceof PhysicObject) {
             pendingPhysicObjects.add((PhysicObject) object);
         }
@@ -99,7 +87,6 @@ public abstract class Scene {
     }
     public ArrayList<GameObject> getGameObjects(){return gameObjects;}
     public ArrayList<PhysicObject> getPhysicObjects(){return physicObjects;}
-    public ArrayList<Drawable> getDrawables(){return drawables;}
 
     public void setDimension(int width, int height){
         dimension.setSize(width, height);
