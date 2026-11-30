@@ -3,24 +3,27 @@ package engine.actors;
 import engine.data.Vector2;
 import engine.systems.Scene;
 
-public abstract class Entity extends Actor {
+public abstract class PhysicObject extends ShapeObject{
 
     public final Vector2 velocity = new Vector2(0,0);
     private final Vector2 acceleration = new Vector2(0,0);
-
-    public Entity(Scene scene, String name) {
+    
+    public PhysicObject(Scene scene, String name) {
         super(scene, name);
     }
     
     @Override 
     public void update() {
         onUpdate();
+
         velocity.add(acceleration);
         position.add(velocity);
         acceleration.set(0,0);
 
         shape.update(position, direction);
     }
+
+    public abstract void onCollision(PhysicObject object);
 
     public void applyForce(double direction, double magnitude) {
         double ax = Math.cos(Math.toRadians(direction)) * magnitude;

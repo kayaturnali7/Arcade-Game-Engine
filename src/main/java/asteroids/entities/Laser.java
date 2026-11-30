@@ -1,15 +1,16 @@
 package asteroids.entities;
 
-import engine.actors.Entity;
-import engine.actors.Actor;
 import engine.geometry.Circle;
 import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.core.Engine;
+import engine.actors.PhysicObject;
+import engine.actors.Drawable;
 
 import java.awt.Color;
+import java.awt.Graphics2D;
 
-public class Laser extends Entity{
+public class Laser extends PhysicObject implements Drawable{
     private static final int SIZE = 3;
     private static final double LIFE_TIME = 0.6;
 
@@ -34,20 +35,23 @@ public class Laser extends Entity{
 
     @Override
     protected Shape shapeInit() {
-        return new Circle(SIZE, 16, Color.white);
+        return new Circle(SIZE, 32, Color.white);
     }
 
 
     @Override
-    public void onCollision(Actor actor) {
-        if (actor instanceof Entity && actor.getName() != "Test Entity") {
-            destroy();
-            actor.destroy();
-        }
+    public void onCollision(PhysicObject object) {
+       
     }
 
     @Override
     public void onDestroy() {
 
+    }
+
+     @Override
+    public void draw(Graphics2D g2d) {
+        g2d.setColor(Color.WHITE);
+        g2d.drawPolygon(shape.verticesX, shape.verticesY, shape.numVertices);
     }
 }

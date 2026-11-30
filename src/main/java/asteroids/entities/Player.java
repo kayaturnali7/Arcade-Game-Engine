@@ -1,18 +1,19 @@
 package asteroids.entities;
 
-import engine.actors.Actor;
 import engine.core.InputHandler;
 
 import engine.data.Vector2;
-import engine.actors.Entity;
+import engine.actors.PhysicObject;
+import engine.actors.Drawable;
 import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.geometry.ConvexPolygon;
 
 import java.awt.Color;
+import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
-public class Player extends Entity {
+public class Player extends PhysicObject implements Drawable {
     private static final int ROTATION_SPEED = 4;
     private static final double THRUST = 0.17;
 
@@ -20,6 +21,13 @@ public class Player extends Entity {
 
     public Player(Scene scene) {
         super(scene,"Player");
+    }
+
+
+    @Override
+    public void draw(Graphics2D g2d) {
+        g2d.setColor(Color.WHITE);
+        g2d.drawPolygon(shape.verticesX, shape.verticesY, shape.numVertices);
     }
 
     @Override
@@ -75,12 +83,14 @@ public class Player extends Entity {
     }
 
     @Override
-    public void onCollision(Actor actor) {
+    public void onDestroy() {
 
     }
 
     @Override
-    public void onDestroy() {
+    public void onCollision(PhysicObject object) {
 
     }
+
+
 }

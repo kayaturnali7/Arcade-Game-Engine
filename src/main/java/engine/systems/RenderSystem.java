@@ -1,8 +1,8 @@
 package engine.systems;
 
-import engine.actors.Actor;
 import engine.geometry.Shape;
 import engine.geometry.AABB;
+import engine.actors.Drawable;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -11,15 +11,10 @@ import java.util.ArrayList;
 public class RenderSystem {
 
     public void render(Graphics2D g2d, Scene scene){
-        ArrayList<Actor> actors = scene.getActors();
+        ArrayList<Drawable> drawables = scene.getDrawables();
 
-        for (Actor actor : actors){
-            Shape shape = actor.shape;
-            if (shape == null) continue;
-
-            drawShape(g2d, shape);
-            AABB aabb = shape.AABB;
-            //drawAABB(g2d, aabb);
+        for (Drawable d : drawables){
+            d.draw(g2d);
         }
     }
 

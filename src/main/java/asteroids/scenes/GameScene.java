@@ -1,6 +1,6 @@
 package asteroids.scenes;
 
-import engine.actors.Entity;
+import engine.actors.PhysicObject;
 import engine.core.Engine;
 import engine.systems.Scene;
 
@@ -13,8 +13,8 @@ import java.nio.file.Paths;
 public class GameScene extends Scene {
     private final double DRAG = 0.97;
 
-    private Entity player;
-    private Entity testEntity;
+    private Player player;
+    private TestEntity testEntity;
 
     @Override
     protected void initialize() {

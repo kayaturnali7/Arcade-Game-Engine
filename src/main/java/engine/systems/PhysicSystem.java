@@ -1,27 +1,27 @@
 package engine.systems;
 
-import engine.actors.Actor;
+import engine.actors.PhysicObject;
 import engine.geometry.AABB;
 import engine.geometry.Shape;
 import engine.util.MathUtil;
 
 import java.util.ArrayList;
 
-public class PhysicsSystem {
+public class PhysicSystem {
 
     public void update(Scene scene){
-        ArrayList<Actor> actors = scene.getActors();
-        checkCollisions(actors);   
+        ArrayList<PhysicObject> physicObjects = scene.getPhysicObjects();
+        checkCollisions(physicObjects);   
     }
 
-    private void checkCollisions(ArrayList<Actor> actors){
-        int size = actors.size();
+    private void checkCollisions(ArrayList<PhysicObject> physicObjects){
+        int size = physicObjects.size();
 
         for (int i = 0; i < size; i++){
-            Actor e2 = actors.get(i);
+            PhysicObject e2 = physicObjects.get(i);
 
             for (int j = i + 1; j < size; j++){
-                Actor e1 = actors.get(j);
+                PhysicObject e1 = physicObjects.get(j);
 
                 Shape s1 = e1.shape;
                 Shape s2 = e2.shape;

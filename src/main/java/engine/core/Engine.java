@@ -15,7 +15,6 @@ public class Engine extends Canvas implements Runnable {
 
     public static int CURRENT_FPS;
     public static final int FPS = 60;
-    
 
     private final InputHandler inputHandler = new InputHandler();
     private final JFrame frame = new JFrame();

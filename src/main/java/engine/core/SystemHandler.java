@@ -1,6 +1,6 @@
 package engine.core;
 
-import engine.systems.PhysicsSystem;
+import engine.systems.PhysicSystem;
 import engine.systems.RenderSystem;
 import engine.systems.Scene;
 import engine.systems.SoundSystem;
@@ -10,9 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SystemHandler {
-    private final PhysicsSystem physicsSystem = new PhysicsSystem();
+    private final PhysicSystem physicsSystem = new PhysicSystem();
     private final RenderSystem renderSystem = new RenderSystem();
-    private final SoundSystem audioSystem = new SoundSystem();
 
     private final Map<String, Scene> scenes = new HashMap<>();
     private Scene currentScene;
