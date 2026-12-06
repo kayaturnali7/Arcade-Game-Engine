@@ -6,44 +6,49 @@ import engine.systems.Scene;
 
 import java.awt.Canvas;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferStrategy;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Engine extends Canvas implements Runnable {
+
+    private static final Map<String, Scene> scenes = new HashMap<>();
+    private static Scene currentScene;
 
     public static int CURRENT_FPS;
     public static final int FPS = 60;
 
-    private final InputHandler inputHandler = new InputHandler();
-    private final JFrame frame = new JFrame();
-    private final SystemHandler handler;
-
-    private boolean running = true;
+    private final JFrame frame;
 
     public Engine(Scene[] scenes) {
-        this.addMouseListener(inputHandler);
-        this.addKeyListener(inputHandler);
+        Input input = new Input();
+        this.addMouseListener(input);
+        this.addKeyListener(input);
 
-        handler = new SystemHandler(scenes);
-        Scene currentScene = handler.getCurrentScene();
+        frame = new JFrame();
+        currentScene = scenes[0];
 
-        Dimension size = new Dimension(currentScene.dimension.width, currentScene.dimension.height);
-        this.setPreferredSize(size);
+        for (Scene scene : scenes){
+            Engine.scenes.put(scene.title, scene);
+        }
+
+        this.setPreferredSize(currentScene.dimension);
         this.setFocusable(true);
 
-        frame.setTitle(currentScene.title);
-        frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+
+        frame.setTitle(currentScene.title);
         frame.add(this);
 
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        Thread gameLoopThread = new Thread(this);
-        gameLoopThread.start();
+        Thread runLoop = new Thread(this);
+        runLoop.start();
     }
 
     @Override
@@ -54,22 +59,19 @@ public class Engine extends Canvas implements Runnable {
         long lastTime = System.nanoTime();
         long lastTimer = System.currentTimeMillis();
 
-        double ns = 1000000000 / FPS;
+        double ns = (double) 1000000000 / FPS;
         double delta = 0;
         int frames = 0;
-    
-        while(running){
+
+        while(true) {
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
 
-            while (delta >= 1){
-                Scene currentScene = handler.getCurrentScene();
-                String t = currentScene.title;
-                // Update logic here
+            while (delta >= 1) {
 
-                handler.update();
-                frame.setTitle(t);
+                currentScene.update();
+                frame.setTitle(currentScene.title);
 
                 delta--;
             }
@@ -93,12 +95,15 @@ public class Engine extends Canvas implements Runnable {
         g2d.fillRect(0, 0, this.getWidth(), this.getHeight());
 
         // Render here
-        handler.render(g2d);
+        currentScene.render(g2d);
 
         g2d.dispose();
         bs.show();
     }
 
+    public static void switchScene(String sceneName){
+        currentScene = scenes.get(sceneName);
+    }
 
 
 }
