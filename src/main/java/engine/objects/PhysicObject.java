@@ -1,4 +1,4 @@
-package engine.actors;
+package engine.objects;
 
 import engine.data.Vector2;
 import engine.systems.Scene;

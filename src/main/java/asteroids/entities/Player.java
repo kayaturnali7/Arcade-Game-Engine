@@ -1,9 +1,9 @@
 package asteroids.entities;
 
-import engine.core.InputHandler;
+import engine.core.Input;
 
 import engine.data.Vector2;
-import engine.actors.PhysicObject;
+import engine.objects.PhysicObject;
 import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.geometry.ConvexPolygon;
@@ -32,17 +32,17 @@ public class Player extends PhysicObject {
     @Override
     protected void onUpdate() {
 
-        if (InputHandler.isKeyPressed(KeyEvent.VK_SPACE) && cooldownTick == 0){
+        if (Input.isKeyPressed(KeyEvent.VK_SPACE) && cooldownTick == 0){
             fireLaser();
         }
 
-        if (InputHandler.isKeyPressed(KeyEvent.VK_W)) {
+        if (Input.isKeyPressed(KeyEvent.VK_W)) {
             applyForce(direction,THRUST);
         }
 
-        if (InputHandler.isKeyPressed(KeyEvent.VK_A)) {
+        if (Input.isKeyPressed(KeyEvent.VK_A)) {
             rotate(ROTATION_SPEED);
-        } else if (InputHandler.isKeyPressed(KeyEvent.VK_D)) {
+        } else if (Input.isKeyPressed(KeyEvent.VK_D)) {
             rotate(-ROTATION_SPEED);
         }
 
@@ -83,7 +83,7 @@ public class Player extends PhysicObject {
 
     @Override
     public void onDestroy() {
-
+        
     }
 
     @Override

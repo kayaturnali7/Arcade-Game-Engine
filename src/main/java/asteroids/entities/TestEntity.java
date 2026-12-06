@@ -1,6 +1,6 @@
 package asteroids.entities;
 
-import engine.actors.PhysicObject;
+import engine.objects.PhysicObject;
 import engine.geometry.Circle;
 import engine.geometry.Shape;
 import engine.systems.Scene;

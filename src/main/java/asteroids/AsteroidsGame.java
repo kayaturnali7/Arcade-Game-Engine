@@ -5,7 +5,7 @@ import engine.systems.Scene;
 import asteroids.scenes.*;
 
 public class AsteroidsGame {
-    public static void main(String[] args){
+    static void main(){
         Scene[] scenes = {new GameScene(), new MenuScene()};
         new Engine(scenes);
     }

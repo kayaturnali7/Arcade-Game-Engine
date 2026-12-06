@@ -1,13 +1,14 @@
 package asteroids.scenes;
 
-import engine.actors.PhysicObject;
 import engine.core.Engine;
+import engine.core.Input;
 import engine.systems.Scene;
 
 // Let this be wildcard imports
 import asteroids.entities.*;
 
 import java.awt.Color;
+import java.awt.event.KeyEvent;
 import java.nio.file.Paths;
 
 public class GameScene extends Scene {
@@ -42,5 +43,9 @@ public class GameScene extends Scene {
         setTitle("Asteroid Remake " + Engine.CURRENT_FPS);
 
         player.velocity.scale(DRAG);
+
+        if (Input.isKeyPressed(KeyEvent.VK_RIGHT)) {
+            switchScene("Menu");
+        }
     }
 }

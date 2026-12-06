@@ -4,7 +4,7 @@ import engine.geometry.Circle;
 import engine.geometry.Shape;
 import engine.systems.Scene;
 import engine.core.Engine;
-import engine.actors.PhysicObject;
+import engine.objects.PhysicObject;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

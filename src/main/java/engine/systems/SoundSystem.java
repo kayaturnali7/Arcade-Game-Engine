@@ -21,8 +21,7 @@ public class SoundSystem {
     }
 
     public static Clip getSound(String sound) {
-        Clip clip = soundEffects.get(sound);
-        return clip;
+        return soundEffects.get(sound);
     }
 
     public static void addAudioFile(File file) {
