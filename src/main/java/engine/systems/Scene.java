@@ -1,19 +1,22 @@
 package engine.systems;
 
 import java.awt.Color;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.stream.Stream;
-import javax.sound.sampled.Clip;
 
-import engine.actors.PhysicObject;
-import engine.actors.GameObject;
+import engine.core.Engine;
+import engine.objects.PhysicObject;
+import engine.objects.GameObject;
 
 import java.awt.Dimension;
 
 public abstract class Scene {
+
+    private final PhysicSystem physicSystem;
 
     public String title;
     public Dimension dimension = new Dimension();
@@ -26,6 +29,8 @@ public abstract class Scene {
     private final ArrayList<PhysicObject> pendingPhysicObjects = new ArrayList<>();
 
     public Scene(){
+        physicSystem = new PhysicSystem();
+
         initialize();
         onStart();
         updateLists();
@@ -55,6 +60,14 @@ public abstract class Scene {
         }
 
         updateLists();
+
+        physicSystem.update(physicObjects);
+    }
+
+    public void render(Graphics2D g2d) {
+        for (GameObject object : gameObjects){
+            object.draw(g2d);
+        }
     }
 
     protected abstract void onUpdate();
@@ -82,12 +95,6 @@ public abstract class Scene {
         SoundSystem.playSound(sound);
     }
 
-    public Clip getSound(String sound) {
-        return SoundSystem.getSound(sound);
-    }
-    public ArrayList<GameObject> getGameObjects(){return gameObjects;}
-    public ArrayList<PhysicObject> getPhysicObjects(){return physicObjects;}
-
     public void setDimension(int width, int height){
         dimension.setSize(width, height);
     }
@@ -99,4 +106,9 @@ public abstract class Scene {
     public void setBgColor(Color color){
         this.bgColor = color;
     }
+
+    public void switchScene(String sceneName) {
+        Engine.switchScene(sceneName);
+    }
+
 }

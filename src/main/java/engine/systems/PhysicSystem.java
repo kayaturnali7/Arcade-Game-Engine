@@ -1,6 +1,6 @@
 package engine.systems;
 
-import engine.actors.PhysicObject;
+import engine.objects.PhysicObject;
 import engine.geometry.AABB;
 import engine.geometry.Shape;
 import engine.util.MathUtil;
@@ -9,8 +9,7 @@ import java.util.ArrayList;
 
 public class PhysicSystem {
 
-    public void update(Scene scene){
-        ArrayList<PhysicObject> physicObjects = scene.getPhysicObjects();
+    public void update(ArrayList<PhysicObject> physicObjects){
         checkCollisions(physicObjects);   
     }
 
