@@ -94,7 +94,6 @@ public class Engine extends Canvas implements Runnable {
         g2d.setColor(Color.BLACK);
         g2d.fillRect(0, 0, this.getWidth(), this.getHeight());
 
-        // Render here
         currentScene.render(g2d);
 
         g2d.dispose();
