@@ -1,7 +1,9 @@
 package engine.geometry;
 
 import engine.data.Vector2;
-import engine.util.GeometryUtil;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
 
 public class AABB {
     private final Vector2 min = new Vector2(0,0);
@@ -13,19 +15,36 @@ public class AABB {
     private int height;
 
     protected void update(int[] verticesX, int[] verticesY){
-        Vector2 min = GeometryUtil.minimumVertex(verticesX, verticesY);
-        Vector2 max = GeometryUtil.maximumVertex(verticesX, verticesY);
+        int minX = verticesX[0];
+        int minY = verticesY[0];
 
-        this.min.set(min);
-        this.max.set(max);
+        int maxX = verticesX[0];
+        int maxY = verticesY[0];
 
-        x = (int) min.getX();
-        y = (int) min.getY();
+        for (int i = 1; i < verticesX.length; i++){
+            int currentX = verticesX[i];
+            int currentY = verticesY[i];
 
-        this.width = (int) (max.getX() - min.getX());
-        this.height = (int) (max.getY() - min.getY());
+            if (currentX < minX) minX = currentX;
+            if (currentY < minY) minY = currentY;
+            if (currentX > maxX) maxX = currentX;
+            if (currentY > maxY) maxY = currentY;
+        }
+
+        x = minX;
+        y = minY;
+
+        this.width = maxX- minX;
+        this.height = maxY - minY;
+
+        this.min.set(minX, minY);
+        this.max.set(maxX, maxY);
     }
 
+    public void draw(Graphics2D g2d) {
+        g2d.setColor(Color.RED);
+        g2d.drawRect(x,y,width,height);
+    }
     public int getWidth(){
         return width;
     }
