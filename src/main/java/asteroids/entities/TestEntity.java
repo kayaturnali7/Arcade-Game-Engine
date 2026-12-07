@@ -11,8 +11,6 @@ import java.awt.Graphics2D;
 
 public class TestEntity extends PhysicObject {
 
-
-
     public TestEntity(Scene scene, String name, double x, double y){
         super(scene, name);
         moveTo(x,y);
@@ -24,8 +22,7 @@ public class TestEntity extends PhysicObject {
 
     @Override
     protected Shape shapeInit() {
-        int radius = MathUtil.random(5,7);
-        return new Circle(radius, Circle.Resolution.HIGH);
+        return new Circle(30, Circle.Resolution.HIGH);
     }
 
     @Override

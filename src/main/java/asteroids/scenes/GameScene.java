@@ -32,9 +32,9 @@ public class GameScene extends Scene {
         player = new Player(this);
         player.moveTo(dimension.width/2, dimension.height/2);
 
-        for (int i = 0; i < 1500; i++) {
-            double x = MathUtil.random(20, dimension.width-20);
-            double y = MathUtil.random(20, dimension.height-20);
+        for (int i = 0; i < 20; i++) {
+            double x = MathUtil.random(50, dimension.width-50);
+            double y = MathUtil.random(50, dimension.height-50);
             TestEntity t = new TestEntity(this, "Test Entity #" + i, x, y);
 
             instantiate(t);
