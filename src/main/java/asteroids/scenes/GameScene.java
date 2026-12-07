@@ -2,20 +2,22 @@ package asteroids.scenes;
 
 import engine.core.Engine;
 import engine.core.Input;
+import engine.objects.GameObject;
 import engine.systems.Scene;
 
 // Let this be wildcard imports
 import asteroids.entities.*;
+import engine.util.MathUtil;
 
 import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.nio.file.Paths;
+import java.util.Random;
 
 public class GameScene extends Scene {
     private final double DRAG = 0.97;
 
     private Player player;
-    private TestEntity testEntity;
 
     @Override
     protected void initialize() {
@@ -30,11 +32,15 @@ public class GameScene extends Scene {
         player = new Player(this);
         player.moveTo(dimension.width/2, dimension.height/2);
 
-        testEntity = new TestEntity(this, "Test Entity");
-        testEntity.moveTo(200, 200);
+        for (int i = 0; i < 1500; i++) {
+            double x = MathUtil.random(20, dimension.width-20);
+            double y = MathUtil.random(20, dimension.height-20);
+            TestEntity t = new TestEntity(this, "Test Entity #" + i, x, y);
+
+            instantiate(t);
+        }
 
         instantiate(player);
-        instantiate(testEntity);
     }
 
 
