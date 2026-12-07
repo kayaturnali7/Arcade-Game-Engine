@@ -7,7 +7,6 @@ import engine.systems.Scene;
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.image.BufferStrategy;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +15,7 @@ public class Engine extends Canvas implements Runnable {
 
     private static final Map<String, Scene> scenes = new HashMap<>();
     private static Scene currentScene;
-
+    
     public static int CURRENT_FPS;
     public static final int FPS = 60;
 
@@ -89,7 +88,6 @@ public class Engine extends Canvas implements Runnable {
 
     private void render(BufferStrategy bs){
         Graphics2D g2d = (Graphics2D) bs.getDrawGraphics();
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         g2d.setColor(Color.BLACK);
         g2d.fillRect(0, 0, this.getWidth(), this.getHeight());
