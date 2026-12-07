@@ -8,7 +8,7 @@ import java.awt.Graphics2D;
 public abstract class PhysicObject extends ShapeObject{
 
     public final Vector2 velocity = new Vector2(0,0);
-    private final Vector2 acceleration = new Vector2(0,0);
+    protected final Vector2 acceleration = new Vector2(0,0);
     
     public PhysicObject(Scene scene, String name) {
         super(scene, name);
@@ -23,6 +23,7 @@ public abstract class PhysicObject extends ShapeObject{
         acceleration.set(0,0);
 
         shape.update(position, direction);
+        direction %= 360;
     }
 
     public abstract void draw(Graphics2D g2d);
@@ -30,7 +31,7 @@ public abstract class PhysicObject extends ShapeObject{
 
     public void applyForce(double direction, double magnitude) {
         double ax = Math.cos(Math.toRadians(direction)) * magnitude;
-        double ay = Math.sin(Math.toRadians(direction)) * magnitude;
+        double ay = -Math.sin(Math.toRadians(direction)) * magnitude;
 
         acceleration.add(ax,ay);
     }
@@ -41,8 +42,9 @@ public abstract class PhysicObject extends ShapeObject{
 
     public void setVelocity(double direction, double magnitude) {
         double vx = Math.cos(Math.toRadians(direction)) * magnitude;
-        double vy = Math.sin(Math.toRadians(direction)) * magnitude;
+        double vy = -Math.sin(Math.toRadians(direction)) * magnitude;
 
+        this.direction = direction;
         velocity.set(vx,vy);
     }
 
