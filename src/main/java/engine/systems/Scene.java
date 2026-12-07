@@ -23,10 +23,10 @@ public abstract class Scene {
     public Color bgColor;
 
     protected final ArrayList<GameObject> gameObjects = new ArrayList<>();
-    private final ArrayList<GameObject> pendingGameObjects = new ArrayList<>();
+    protected final ArrayList<GameObject> pendingGameObjects = new ArrayList<>();
 
     protected final ArrayList<PhysicObject> physicObjects = new ArrayList<>();
-    private final ArrayList<PhysicObject> pendingPhysicObjects = new ArrayList<>();
+    protected final ArrayList<PhysicObject> pendingPhysicObjects = new ArrayList<>();
 
     public Scene(){
         physicSystem = new PhysicSystem();
@@ -34,6 +34,7 @@ public abstract class Scene {
         initialize();
         onStart();
         updateLists();
+        System.out.println(gameObjects);
     }
 
     private void updateLists() {

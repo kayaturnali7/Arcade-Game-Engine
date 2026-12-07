@@ -6,7 +6,6 @@ import engine.data.Vector2;
 import engine.objects.PhysicObject;
 import engine.geometry.Shape;
 import engine.systems.Scene;
-import engine.geometry.ConvexPolygon;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -25,8 +24,9 @@ public class Player extends PhysicObject {
 
     @Override
     public void draw(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(Color.RED);
         g2d.drawPolygon(shape.verticesX, shape.verticesY, shape.numVertices);
+        //shape.AABB.draw(g2d);
     }
 
     @Override
@@ -47,34 +47,20 @@ public class Player extends PhysicObject {
         }
 
         cooldownTick -= 1;
-        if (cooldownTick <= 0) {
-            cooldownTick = 0;
-        }
+        cooldownTick = Math.clamp(cooldownTick,0,26);
     }
 
     @Override
     protected Shape shapeInit() {
-        double side = 60;
-        double base = side * (7.0 / 9.0);
-        double height = Math.sqrt((Math.pow(side, 2)) - Math.pow((base / 2), 2));
+       Vector2[] vertices = new Vector2[] {
+               new Vector2(-17,20), new Vector2(25,0), new Vector2(-17,-20)
+       };
 
-        double dTop = height * ((double) 2 / 3);
-        double dBase = height * ((double) 1 / 3);
-
-        Vector2 v1 = new Vector2(0, -dTop);
-        Vector2 v2 = new Vector2(-(base /2), dBase);
-        Vector2 v3 = new Vector2(base/2, dBase);
-
-        int[][] vertices = new int[][]{
-                {(int) v1.getX(), (int) v2.getX(), (int) v3.getX()},
-                {(int) v1.getY(), (int) v2.getY(), (int) v3.getY()}
-        };
-
-        return new ConvexPolygon(vertices, Color.white);
+        return new Shape(vertices);
     }
 
     private void fireLaser() {
-        Vector2 vertex = shape.getVertex(0);
+        Vector2 vertex = shape.getVertex(1);
         scene.instantiate(new Laser(scene, vertex.x, vertex.y, direction));
         scene.playSound("fire");
 
@@ -88,6 +74,6 @@ public class Player extends PhysicObject {
 
     @Override
     public void onCollision(PhysicObject object) {
-        
+
     }
 }

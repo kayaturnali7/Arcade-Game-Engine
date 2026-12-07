@@ -25,6 +25,7 @@ public abstract class ShapeObject extends GameObject {
     public void update() {
         onUpdate();
         shape.update(position, direction);
+        direction %= 360;
     }
 
     public void moveTo(double x, double y) {
@@ -41,6 +42,6 @@ public abstract class ShapeObject extends GameObject {
     }
 
     public void rotate(double amount) {
-        direction -= amount;
+        direction += amount;
     }
 }

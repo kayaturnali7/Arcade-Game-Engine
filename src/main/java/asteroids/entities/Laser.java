@@ -34,13 +34,13 @@ public class Laser extends PhysicObject {
 
     @Override
     protected Shape shapeInit() {
-        return new Circle(SIZE, 32, Color.white);
+        return new Circle(SIZE, Circle.Resolution.LOW);
     }
 
 
     @Override
     public void onCollision(PhysicObject object) {
-       
+
     }
 
     @Override

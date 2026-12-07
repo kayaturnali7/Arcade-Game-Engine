@@ -4,26 +4,28 @@ import engine.objects.PhysicObject;
 import engine.geometry.Circle;
 import engine.geometry.Shape;
 import engine.systems.Scene;
+import engine.util.MathUtil;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 
 public class TestEntity extends PhysicObject {
 
-    private static final Color COLOR = Color.WHITE;
 
-    public TestEntity(Scene scene, String name){
+
+    public TestEntity(Scene scene, String name, double x, double y){
         super(scene, name);
+        moveTo(x,y);
     }
 
     @Override
     protected void onUpdate() {
-
     }
 
     @Override
     protected Shape shapeInit() {
-        return new Circle(50, 16, COLOR);
+        int radius = MathUtil.random(5,7);
+        return new Circle(radius, Circle.Resolution.HIGH);
     }
 
     @Override

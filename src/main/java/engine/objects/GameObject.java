@@ -24,7 +24,7 @@ public abstract class GameObject {
     protected abstract void onDestroy();
 
     public boolean isActive(){
-        return active == true;
+        return active;
     }
 
     public void destroy(){
