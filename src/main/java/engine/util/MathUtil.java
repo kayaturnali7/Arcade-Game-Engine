@@ -23,5 +23,9 @@ public final class MathUtil {
     public static double dot(double a1, double a2, double b1, double b2) {
         return (a1 * a2) + (b1 * b2);
     }
+
+    public static int random(int min , int max){
+        return min + (int) (Math.random() * ((max-min) + 1));
+    }
 }
 
