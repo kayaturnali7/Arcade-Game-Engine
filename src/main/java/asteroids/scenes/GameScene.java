@@ -7,7 +7,6 @@ import engine.systems.Scene;
 
 // Let this be wildcard imports
 import asteroids.entities.*;
-import engine.util.MathUtil;
 
 import java.awt.Color;
 import java.awt.event.KeyEvent;
@@ -32,13 +31,6 @@ public class GameScene extends Scene {
         player = new Player(this);
         player.moveTo(dimension.width/2, dimension.height/2);
 
-        for (int i = 0; i < 20; i++) {
-            double x = MathUtil.random(50, dimension.width-50);
-            double y = MathUtil.random(50, dimension.height-50);
-            TestEntity t = new TestEntity(this, "Test Entity #" + i, x, y);
-
-            instantiate(t);
-        }
 
         instantiate(player);
     }

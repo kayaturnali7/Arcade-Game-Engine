@@ -24,9 +24,8 @@ public class Player extends PhysicObject {
 
     @Override
     public void draw(Graphics2D g2d) {
-        g2d.setColor(Color.RED);
+        g2d.setColor(Color.WHITE);
         g2d.drawPolygon(shape.verticesX, shape.verticesY, shape.numVertices);
-        //shape.AABB.draw(g2d);
     }
 
     @Override

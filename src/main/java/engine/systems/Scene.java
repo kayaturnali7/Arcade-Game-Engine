@@ -51,7 +51,6 @@ public abstract class Scene {
         physicObjects.removeIf(physicObject -> !physicObject.isActive());
     }
 
-
     public void update(){
         onUpdate();
 
@@ -80,7 +79,6 @@ public abstract class Scene {
             pendingPhysicObjects.add((PhysicObject) object);
         }
     }
-
 
     protected void loadAudioFiles(Path path) {
         try (Stream<Path> paths = Files.walk(path)) {

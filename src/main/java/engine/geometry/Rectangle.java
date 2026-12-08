@@ -8,11 +8,11 @@ public class Rectangle extends Shape {
     protected final int width;
     protected final int height;
 
-    public Rectangle(int width, int height, Color color) {
+    public Rectangle(int width, int height) {
         super(
                 new Vector2[]{
                  new Vector2(-width, height), new Vector2(-width, -height),
-                 new Vector2(width, height), new Vector2(width, height)
+                 new Vector2(width, -height), new Vector2(width, height)
                 });
 
         this.width = width;
