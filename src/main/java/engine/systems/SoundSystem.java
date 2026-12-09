@@ -1,45 +1,71 @@
 package engine.systems;
 
-import java.io.File;
-import java.util.HashMap;
+import engine.data.SoundEffect;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
 
 public class SoundSystem {
 
-    private static final HashMap<String, Clip> soundEffects = new HashMap<>();
+    private static final HashMap<String, SoundEffect> soundEffects = new HashMap<>();
 
-    public static void playSound(String sound){
-        Clip clip = soundEffects.get(sound);
+    public SoundSystem(){
+        loadAudioFiles();
+    }
 
-        if (clip != null) {
-            clip.setFramePosition(0);
-            clip.start();
+    private void loadAudioFiles(){
+        File soundFolder = new File("src/main/java/asteroids/sounds");
+        File[] files = soundFolder.listFiles();
+        if (files == null) return;
+
+        for (File file : files) {
+            SoundEffect soundEffect = new SoundEffect(file);
+            String label = soundEffect.label;
+            soundEffects.put(label, soundEffect);
+            System.out.println(label + " " + soundEffect.length);
         }
     }
 
-    public static Clip getSound(String sound) {
-        return soundEffects.get(sound);
+    static void playSound(String label) {
+        soundEffects.get(label).play();
     }
 
-    public static void addAudioFile(File file) {
+    public static SoundEffect getSound(String label) {
+        return soundEffects.get(label);
+    }
+
+    public static Clip getClip() {
         try {
-            String name = file.getName();
-            int extensionIndex = name.indexOf("."); 
-            name = name.substring(0,extensionIndex);
+            return AudioSystem.getClip();
+        } catch (LineUnavailableException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
-            AudioInputStream stream = AudioSystem.getAudioInputStream(file);
-            Clip clip = AudioSystem.getClip();
-            clip.open(stream);
-            
-            stream.close();
+    public static AudioInputStream getAudioInputStream(File file) {
+        try {
+            return AudioSystem.getAudioInputStream(file);
+        } catch (UnsupportedAudioFileException | IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
-            soundEffects.putIfAbsent(name, clip);
-            
-        } catch (Exception e) {
+    public static void openClip(Clip clip, File file){
+        if (clip == null) return;
+        try {
+            AudioInputStream inputStream =  SoundSystem.getAudioInputStream(file);
+            clip.open(inputStream);
+        } catch (LineUnavailableException | IOException e) {
             e.printStackTrace();
         }
     }
+
 }
