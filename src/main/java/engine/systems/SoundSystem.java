@@ -16,19 +16,19 @@ public class SoundSystem {
     private static final HashMap<String, SoundEffect> soundEffects = new HashMap<>();
 
     public SoundSystem(){
-        loadAudioFiles();
+        loudSoundEffects();
     }
 
-    private void loadAudioFiles(){
-        File soundFolder = new File("src/main/java/asteroids/sounds");
-        File[] files = soundFolder.listFiles();
-        if (files == null) return;
+    private void loudSoundEffects(){
+        File soundFolder = new File("src/main/java/asteroids/sounds"); // hard coded for testing !!!
+        File[] soundFiles = soundFolder.listFiles();
+        if (soundFiles == null) return;
 
-        for (File file : files) {
+        for (File file : soundFiles) {
             SoundEffect soundEffect = new SoundEffect(file);
+
             String label = soundEffect.label;
             soundEffects.put(label, soundEffect);
-            System.out.println(label + " " + soundEffect.length);
         }
     }
 
@@ -44,7 +44,7 @@ public class SoundSystem {
         try {
             return AudioSystem.getClip();
         } catch (LineUnavailableException e) {
-            e.printStackTrace();
+            System.out.println("Line unavailable " + e.getMessage());
             return null;
         }
     }
@@ -52,19 +52,25 @@ public class SoundSystem {
     public static AudioInputStream getAudioInputStream(File file) {
         try {
             return AudioSystem.getAudioInputStream(file);
-        } catch (UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
+        } catch (UnsupportedAudioFileException e) {
+            System.out.println("Unsupported audio file" + e.getMessage());
             return null;
+        } catch (IOException e) {
+            System.out.println("IOException " + e.getMessage());
         }
+        return null;
     }
 
     public static void openClip(Clip clip, File file){
         if (clip == null) return;
+
         try {
             AudioInputStream inputStream =  SoundSystem.getAudioInputStream(file);
             clip.open(inputStream);
-        } catch (LineUnavailableException | IOException e) {
-            e.printStackTrace();
+        } catch (LineUnavailableException e) {
+            System.out.println("Line unavailable " + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("IOException " + e.getMessage());
         }
     }
 

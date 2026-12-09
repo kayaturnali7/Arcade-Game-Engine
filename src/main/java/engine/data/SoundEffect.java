@@ -11,10 +11,11 @@ public class SoundEffect {
     public final String label;
     public final double length;
 
-    public boolean loop = false;
+    private boolean loop = false;
+    private boolean paused = false;
 
-    private final FloatControl volumeControl;
-    private final Clip clip;
+    protected final FloatControl volumeControl;
+    protected final Clip clip;
     
     public SoundEffect(File file) {
         clip = SoundSystem.getClip();
@@ -29,7 +30,7 @@ public class SoundEffect {
         length = getSecondsLength();
     }
 
-    private double getSecondsLength() {
+    protected double getSecondsLength() {
         if (clip == null) return 0;
         return (double) clip.getMicrosecondLength() / 1_000_000;
     }
@@ -53,6 +54,24 @@ public class SoundEffect {
         volumeControl.setValue(convertToDB(volume));
         clip.flush();
     }
+
+    public void pause() {
+        if (paused) return;
+
+        clip.stop();
+        paused = true;
+    }
+
+    public void unpause() {
+        if (!paused) return;
+
+        clip.start();
+        paused = false;
+    }
+
+    public boolean isLoop(){return loop;}
+
+    public boolean isPaused(){return paused;}
 
     private float convertToDB(float volume) {
         volume = Math.clamp(volume/100, 0.0f, 1.0f);

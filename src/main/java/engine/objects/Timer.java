@@ -4,17 +4,11 @@ import engine.core.Engine;
 
 public class Timer {
 
-    private double length;
-    private boolean repeat = false;
+    private final double length;
 
     public double tick;
     private boolean finished = false;
     private boolean started = false;
-
-    public Timer(double lengthSeconds) {
-        length = (lengthSeconds * 100) * 60;
-        tick = length;
-    }
 
     public Timer(double lengthSeconds, boolean started) {
         length = (lengthSeconds * 100) * 60;
@@ -32,7 +26,6 @@ public class Timer {
             tick -= Engine.FPS;
 
         }
-
     }
 
     public void start(){
