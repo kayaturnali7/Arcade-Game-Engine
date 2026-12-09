@@ -2,20 +2,15 @@ package engine.systems;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Dimension;
 import java.util.ArrayList;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.io.IOException;
-import java.util.stream.Stream;
 
-import engine.core.Engine;
 import engine.objects.PhysicObject;
 import engine.objects.GameObject;
 
-import java.awt.Dimension;
-
 public abstract class Scene {
 
+    private SceneManager sceneManager = null;
     private final PhysicSystem physicSystem;
 
     public String title;
@@ -34,6 +29,10 @@ public abstract class Scene {
         initialize();
         onStart();
         updateLists();
+    }
+
+    public void playSound(String label) {
+        SoundSystem.playSound(label);
     }
 
     private void updateLists() {
@@ -80,19 +79,6 @@ public abstract class Scene {
         }
     }
 
-    protected void loadAudioFiles(Path path) {
-        try (Stream<Path> paths = Files.walk(path)) {
-            paths.filter(Files::isRegularFile).forEach(file -> SoundSystem.addAudioFile(file.toFile()));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-
-    public void playSound(String sound) {
-        SoundSystem.playSound(sound);
-    }
-
     public void setDimension(int width, int height){
         dimension.setSize(width, height);
     }
@@ -105,8 +91,6 @@ public abstract class Scene {
         this.bgColor = color;
     }
 
-    public void switchScene(String sceneName) {
-        Engine.switchScene(sceneName);
-    }
-
+    public void setSceneManager(SceneManager manager) {if (sceneManager == null) sceneManager = manager;}
+    public SceneManager getSceneManager(){return sceneManager;}
 }

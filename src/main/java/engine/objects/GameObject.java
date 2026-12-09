@@ -1,17 +1,22 @@
 package engine.objects;
 
 import engine.systems.Scene;
+import engine.systems.SceneManager;
 
 import java.awt.Graphics2D;
 
 public abstract class GameObject {
 
     public final Scene scene;
+    public final SceneManager sceneManager;
+
     public final String name;
     private boolean active = true;
 
     public GameObject(Scene scene, String name){
         this.scene = scene;
+        sceneManager = scene.getSceneManager();
+
         this.name = name;
     }
 

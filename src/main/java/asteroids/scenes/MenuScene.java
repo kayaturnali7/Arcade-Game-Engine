@@ -21,7 +21,7 @@ public class MenuScene extends Scene {
     @Override
     protected void onUpdate() {
         if (Input.isKeyPressed(KeyEvent.VK_LEFT)) {
-            switchScene("Asteroid Remake");
+
         }
     }
 }

@@ -5,7 +5,9 @@ import engine.core.Input;
 import engine.data.Vector2;
 import engine.objects.PhysicObject;
 import engine.geometry.Shape;
+import engine.objects.Timer;
 import engine.systems.Scene;
+import engine.systems.SoundSystem;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -15,10 +17,13 @@ public class Player extends PhysicObject {
     private static final int ROTATION_SPEED = 4;
     private static final double THRUST = 0.17;
 
-    private double cooldownTick = 0;
+    private final Timer cooldown;
 
     public Player(Scene scene) {
         super(scene,"Player");
+
+        double dur = SoundSystem.getSound("fire").length;
+        cooldown = new Timer(dur, true);
     }
 
 
@@ -31,7 +36,7 @@ public class Player extends PhysicObject {
     @Override
     protected void onUpdate() {
 
-        if (Input.isKeyPressed(KeyEvent.VK_SPACE) && cooldownTick == 0){
+        if (Input.isKeyPressed(KeyEvent.VK_SPACE) && cooldown.isFinished()){
             fireLaser();
         }
 
@@ -45,8 +50,7 @@ public class Player extends PhysicObject {
             rotate(-ROTATION_SPEED);
         }
 
-        cooldownTick -= 1;
-        cooldownTick = Math.clamp(cooldownTick,0,26);
+        cooldown.update();
     }
 
     @Override
@@ -62,8 +66,9 @@ public class Player extends PhysicObject {
         Vector2 vertex = shape.getVertex(1);
         scene.instantiate(new Laser(scene, vertex.x, vertex.y, direction));
         scene.playSound("fire");
+        cooldown.restart();
 
-        cooldownTick = 26;
+
     }
 
     @Override
