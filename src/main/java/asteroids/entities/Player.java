@@ -10,6 +10,7 @@ import engine.systems.Scene;
 import engine.systems.SoundSystem;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
@@ -24,6 +25,9 @@ public class Player extends PhysicObject {
 
         double dur = SoundSystem.getSound("fire").length;
         cooldown = new Timer(dur, true);
+
+        Dimension dimension = scene.dimension;
+        moveTo(dimension.width/2, dimension.height/2);
     }
 
 

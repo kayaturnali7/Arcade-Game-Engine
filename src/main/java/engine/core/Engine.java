@@ -76,6 +76,7 @@ public class Engine extends Canvas implements Runnable {
 
             while (System.currentTimeMillis() - lastTimer > 1000) {
                 CURRENT_FPS = frames;
+                System.out.println("FPS: " + CURRENT_FPS);
                 lastTimer += 1000;
                 frames = 0;
             }
@@ -93,7 +94,4 @@ public class Engine extends Canvas implements Runnable {
         g2d.dispose();
         bs.show();
     }
-
-
-
 }

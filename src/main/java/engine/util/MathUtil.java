@@ -28,4 +28,3 @@ public final class MathUtil {
         return min + (int) (Math.random() * ((max-min) + 1));
     }
 }
-

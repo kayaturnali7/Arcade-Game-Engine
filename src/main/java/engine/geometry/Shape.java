@@ -21,6 +21,7 @@ public class Shape {
 
         this.verticesX = new int[numVertices];
         this.verticesY = new int[numVertices];
+        
     }
 
     private int[][] generateVertices(Vector2[] vertexList){

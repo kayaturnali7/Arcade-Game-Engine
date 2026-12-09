@@ -63,6 +63,7 @@ public abstract class Scene {
     }
 
     public void render(Graphics2D g2d) {
+
         for (GameObject object : gameObjects){
             object.draw(g2d);
         }

@@ -6,6 +6,7 @@ import engine.systems.Scene;
 
 // Let this be wildcard imports
 import asteroids.entities.*;
+import asteroids.ui.*;
 
 import java.awt.Color;
 import java.awt.event.KeyEvent;
@@ -15,31 +16,27 @@ public class GameScene extends Scene {
     private final double DRAG = 0.97;
 
     private Player player;
+    private Score score;
 
     @Override
     protected void initialize() {
         setTitle("Asteroid Remake");
         setDimension(900,600);
-        setBgColor(Color.BLACK);
+        setBgColor(Color.BLUE);
     }
 
     @Override
     protected void onStart() {
         player = new Player(this);
-        player.moveTo(dimension.width/2, dimension.height/2);
-
-
         instantiate(player);
+
+        score = new Score(this);
+        instantiate(score);
     }
 
 
     @Override
     protected void onUpdate() {
-        setTitle("Asteroid Remake " + Engine.CURRENT_FPS);
-
         player.velocity.scale(DRAG);
-
-        if (Input.isKeyPressed(KeyEvent.VK_RIGHT)) {
-        }
     }
 }
