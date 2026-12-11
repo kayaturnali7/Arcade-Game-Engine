@@ -9,13 +9,13 @@ public class Score extends UIObject {
 
     public Score(Scene scene){
         super(scene, "Score");
-        
+        moveTo(100,100);
     
     }
 
     @Override
     protected Shape shapeInit() {
-        return new Rectangle(100,50);
+        return new Rectangle(50,25);
     } 
 
 }

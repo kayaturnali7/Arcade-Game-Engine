@@ -10,9 +10,12 @@ import engine.geometry.Shape;
 
 public abstract class UIObject extends ShapeObject {
 
+    String text;
 
-    public UIObject(Scene scene, String name){
-        super(scene, name);
+
+    public UIObject(Scene scene){
+        super(scene);
+        
     }
 
      
@@ -20,6 +23,7 @@ public abstract class UIObject extends ShapeObject {
 
     @Override
     public void draw(Graphics2D g2d) {
+        if (shape == null) return;
         g2d.drawPolygon(shape.verticesX, shape.verticesY, shape.numVertices);
     }
 

@@ -10,8 +10,8 @@ public abstract class PhysicObject extends ShapeObject{
     public final Vector2 velocity = new Vector2(0,0);
     protected final Vector2 acceleration = new Vector2(0,0);
     
-    public PhysicObject(Scene scene, String name) {
-        super(scene, name);
+    public PhysicObject(Scene scene) {
+        super(scene);
     }
     
     @Override 

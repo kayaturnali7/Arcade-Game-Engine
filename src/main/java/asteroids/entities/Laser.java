@@ -17,7 +17,7 @@ public class Laser extends PhysicObject {
     private int lifeTick = 0;
 
     public Laser(Scene scene, double x, double y, double direction){
-        super(scene, "laser");
+        super(scene);
         moveTo(x,y);
         setVelocity(direction, 20); 
     }

@@ -11,8 +11,8 @@ import java.awt.Graphics2D;
 
 public class TestEntity extends PhysicObject {
 
-    public TestEntity(Scene scene, String name, double x, double y){
-        super(scene, name);
+    public TestEntity(Scene scene, double x, double y){
+        super(scene);
         moveTo(x,y);
     }
 

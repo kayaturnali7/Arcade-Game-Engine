@@ -13,8 +13,8 @@ public abstract class ShapeObject extends GameObject {
     protected final Vector2 position = new Vector2(0,0);
     protected double direction = 0;
 
-    public ShapeObject(Scene scene, String name) {
-        super(scene, name);
+    public ShapeObject(Scene scene) {
+        super(scene);
         this.shape = shapeInit();
     }
 

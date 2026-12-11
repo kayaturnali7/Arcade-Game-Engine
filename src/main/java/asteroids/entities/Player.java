@@ -21,7 +21,7 @@ public class Player extends PhysicObject {
     private final Timer cooldown;
 
     public Player(Scene scene) {
-        super(scene,"Player");
+        super(scene);
 
         double dur = SoundSystem.getSound("fire").length;
         cooldown = new Timer(dur, true);
