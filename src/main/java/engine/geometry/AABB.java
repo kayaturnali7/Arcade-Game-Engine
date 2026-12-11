@@ -11,8 +11,7 @@ public class AABB {
 
     private int x, y;
 
-    private int width;
-    private int height;
+    private int width, height;
 
     protected void update(int[] verticesX, int[] verticesY){
         int minX = verticesX[0];

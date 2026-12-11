@@ -17,9 +17,7 @@ public abstract class GameObject {
         this.scene = scene;
         sceneManager = scene.getSceneManager();
 
-
-
-        
+        onStart();
     }
 
     public void update(){    
@@ -27,6 +25,7 @@ public abstract class GameObject {
     }
 
     public abstract void draw(Graphics2D g2d);
+    protected abstract void onStart();
     protected abstract void onUpdate();
     protected abstract void onDestroy();
 
