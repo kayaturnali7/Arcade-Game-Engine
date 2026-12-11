@@ -5,7 +5,7 @@ import engine.systems.SceneManager;
 
 import java.awt.Graphics2D;
 
-public abstract class GameObject {
+public abstract class  GameObject {
 
     public final Scene scene;
     public final SceneManager sceneManager;
