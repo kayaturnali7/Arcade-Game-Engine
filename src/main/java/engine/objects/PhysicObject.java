@@ -3,15 +3,13 @@ package engine.objects;
 import engine.data.Vector2;
 import engine.systems.Scene;
 
-import java.awt.Graphics2D;
-
 public abstract class PhysicObject extends ShapeObject{
 
     public final Vector2 velocity = new Vector2(0,0);
     protected final Vector2 acceleration = new Vector2(0,0);
     
-    public PhysicObject(Scene scene, String name) {
-        super(scene, name);
+    public PhysicObject(Scene scene) {
+        super(scene);
     }
     
     @Override 
@@ -22,11 +20,10 @@ public abstract class PhysicObject extends ShapeObject{
         position.add(velocity);
         acceleration.set(0,0);
 
-        shape.update(position, direction);
-        direction %= 360;
+        shape.update(position, rotation);
+        rotation %= 360;
     }
 
-    public abstract void draw(Graphics2D g2d);
     public abstract void onCollision(PhysicObject object);
 
     public void applyForce(double direction, double magnitude) {
@@ -44,7 +41,7 @@ public abstract class PhysicObject extends ShapeObject{
         double vx = Math.cos(Math.toRadians(direction)) * magnitude;
         double vy = -Math.sin(Math.toRadians(direction)) * magnitude;
 
-        this.direction = direction;
+        this.rotation = direction;
         velocity.set(vx,vy);
     }
 

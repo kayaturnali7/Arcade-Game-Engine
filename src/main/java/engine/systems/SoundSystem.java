@@ -20,7 +20,7 @@ public class SoundSystem {
     }
 
     private void loudSoundEffects(){
-        File soundFolder = new File("src/main/java/asteroids/sounds"); // hard coded for testing !!!
+        File soundFolder = new File("sounds"); // hard coded for testing !!!
         File[] soundFiles = soundFolder.listFiles();
         if (soundFiles == null) return;
 
@@ -32,7 +32,7 @@ public class SoundSystem {
         }
     }
 
-    static void playSound(String label) {
+    public static void playSound(String label) {
         soundEffects.get(label).play();
     }
 

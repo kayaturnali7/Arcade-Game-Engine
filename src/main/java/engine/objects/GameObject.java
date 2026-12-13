@@ -10,14 +10,26 @@ public abstract class  GameObject {
     public final Scene scene;
     public final SceneManager sceneManager;
 
-    public final String name;
+    public final String identity;
     private boolean active = true;
 
-    public GameObject(Scene scene, String name){
+    public GameObject(Scene scene){
         this.scene = scene;
         sceneManager = scene.getSceneManager();
 
-        this.name = name;
+        String className = this.getClass().getName();
+        int index = 0;
+        for (int i = 0; i < className.length(); i++) {
+            if (className.charAt(i) == '.') index = i;
+        }
+        identity = className.substring(index+1);
+    }
+
+    public GameObject(Scene scene, String identity){
+        this.scene = scene;
+        sceneManager = scene.getSceneManager();
+
+        this.identity = identity;
     }
 
     public void update(){    
@@ -32,12 +44,12 @@ public abstract class  GameObject {
         return active;
     }
 
-    public void destroy(){
+    public void destroy() {
         onDestroy();
         active = false;
     }
 
-    public String getName(){
-        return name;
+    public String getIdentity() {
+        return identity;
     }
 }

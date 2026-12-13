@@ -11,11 +11,12 @@ public abstract class ShapeObject extends GameObject {
     public final Shape shape;
 
     protected final Vector2 position = new Vector2(0,0);
-    protected double direction = 0;
+    protected double rotation = 0;
 
-    public ShapeObject(Scene scene, String name) {
-        super(scene, name);
+    public ShapeObject(Scene scene) {
+        super(scene);
         this.shape = shapeInit();
+        if (shape != null) shape.update(position, rotation);
     }
 
     protected abstract Shape shapeInit();
@@ -24,8 +25,8 @@ public abstract class ShapeObject extends GameObject {
     @Override
     public void update() {
         onUpdate();
-        shape.update(position, direction);
-        direction %= 360;
+        if (shape != null) shape.update(position, rotation);
+        rotation %= 360;
     }
 
     public void moveTo(double x, double y) {
@@ -38,10 +39,10 @@ public abstract class ShapeObject extends GameObject {
     }
 
     public void rotateTo(double angle) {
-        direction = angle;
+        rotation = angle;
     }
 
     public void rotate(double amount) {
-        direction += amount;
+        rotation += amount;
     }
 }

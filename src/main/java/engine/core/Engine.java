@@ -86,7 +86,9 @@ public class Engine extends Canvas implements Runnable {
     private void render(BufferStrategy bs){
         Graphics2D g2d = (Graphics2D) bs.getDrawGraphics();
 
-        g2d.setColor(Color.BLACK);
+        Color bgColor = sceneManager.getCurrentScene().bgColor;
+
+        g2d.setColor(bgColor);
         g2d.fillRect(0, 0, this.getWidth(), this.getHeight());
 
         sceneManager.render(g2d);

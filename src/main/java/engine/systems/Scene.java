@@ -15,7 +15,7 @@ public abstract class Scene {
 
     public String title;
     public Dimension dimension = new Dimension();
-    public Color bgColor;
+    public Color bgColor = Color.BLACK;
 
     protected final ArrayList<GameObject> gameObjects = new ArrayList<>();
     private final ArrayList<GameObject> pendingGameObjects = new ArrayList<>();
@@ -63,7 +63,6 @@ public abstract class Scene {
     }
 
     public void render(Graphics2D g2d) {
-
         for (GameObject object : gameObjects){
             object.draw(g2d);
         }
