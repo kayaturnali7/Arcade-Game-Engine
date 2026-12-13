@@ -4,11 +4,14 @@ import javax.swing.JFrame;
 
 import engine.systems.Scene;
 import engine.systems.SceneManager;
+import engine.systems.SoundSystem;
 
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferStrategy;
+import java.io.File;
+import java.lang.reflect.InvocationTargetException;
 
 
 public class Engine extends Canvas implements Runnable {
@@ -20,10 +23,36 @@ public class Engine extends Canvas implements Runnable {
 
     private final JFrame frame;
 
-    public Engine(Scene... scenes) {
+    public Engine() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        new SoundSystem();
+
+        File sceneFolder = new File("src\\scenes");
+
+        if (!sceneFolder.exists()) {
+            System.out.println();
+            System.out.println("Cannot find scenes folder.");
+            System.out.println("Make sure you have a folder named 'scenes' in the root directory.");
+            System.exit(0);
+        }
+
+        File[] sceneList = sceneFolder.listFiles();
+        int numScenes = sceneList.length;
+
+        Scene[] scenes = new Scene[numScenes];
+
+        for (int i = 0; i<numScenes; i++) {
+            String className = sceneList[i].getName();
+            int periodIndex = className.indexOf(".");
+            className = className.substring(0,periodIndex);
+            System.out.println(className);
+
+            Scene scene = (Scene) Class.forName(className).getDeclaredConstructor().newInstance();
+            scenes[i] = scene;
+        }
+
+
         sceneManager = new SceneManager(scenes);
         Scene currentScene = sceneManager.getCurrentScene();
-
 
         Input input = new Input();
         this.addMouseListener(input);

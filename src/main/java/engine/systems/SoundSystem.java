@@ -16,14 +16,16 @@ public class SoundSystem {
     private static final HashMap<String, SoundEffect> soundEffects = new HashMap<>();
 
     public SoundSystem(){
-        loudSoundEffects();
-    }
+        File soundFolder = new File("sounds");
 
-    private void loudSoundEffects(){
-        File soundFolder = new File("sounds"); // hard coded for testing !!!
+        if (!soundFolder.exists()) {
+            System.out.println();
+            System.out.println("Cannot find sounds folder.");
+            System.out.println("Make sure you have a folder named 'sounds' in the root directory.");
+            System.exit(0);
+        }
+
         File[] soundFiles = soundFolder.listFiles();
-        if (soundFiles == null) return;
-
         for (File file : soundFiles) {
             SoundEffect soundEffect = new SoundEffect(file);
 
