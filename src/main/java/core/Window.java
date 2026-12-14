@@ -14,7 +14,7 @@ import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 
 
-public class Engine extends Canvas implements Runnable {
+public class Window extends Canvas implements Runnable {
 
     private SceneManager sceneManager;
     private final JFrame frame;
@@ -24,7 +24,7 @@ public class Engine extends Canvas implements Runnable {
     public static final int TICK_RATE = 60;
     public static final int FPS = TICK_RATE;
 
-    public Engine() {
+    public Window() {
         SoundSystem.loadSounds();
 
         File sceneFolder = new File("src\\scenes");
@@ -53,6 +53,8 @@ public class Engine extends Canvas implements Runnable {
 
         frame = new JFrame();
 
+
+
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
 
@@ -63,8 +65,7 @@ public class Engine extends Canvas implements Runnable {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        Thread runLoop = new Thread(this);
-        runLoop.start();
+
     }
 
     @Override
@@ -139,5 +140,10 @@ public class Engine extends Canvas implements Runnable {
         }
 
         sceneManager = new SceneManager(scenes);
+    }
+
+    public void start() {
+        Thread runLoop = new Thread(this);
+        runLoop.start();
     }
 }

@@ -1,6 +1,6 @@
 package objects;
 
-import core.Engine;
+import core.Window;
 
 public class Timer {
 
@@ -23,7 +23,7 @@ public class Timer {
             finished = true;
             started = false;
         } else {
-            tick -= Engine.TICK_RATE;
+            tick -= Window.TICK_RATE;
 
         }
     }
