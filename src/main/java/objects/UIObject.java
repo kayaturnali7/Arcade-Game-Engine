@@ -1,7 +1,7 @@
-package engine.objects;
+package objects;
 
-import engine.systems.Scene;
-import engine.geometry.Shape;
+import systems.Scene;
+import geometry.Shape;
 
 import java.awt.Font;
 import java.awt.Graphics2D;

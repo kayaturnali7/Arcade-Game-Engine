@@ -1,7 +1,7 @@
-package engine.objects;
+package objects;
 
-import engine.data.Vector2;
-import engine.systems.Scene;
+import data.Vector2;
+import systems.Scene;
 
 public abstract class PhysicObject extends ShapeObject{
 

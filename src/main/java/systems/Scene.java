@@ -1,12 +1,12 @@
-package engine.systems;
+package systems;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Dimension;
 import java.util.ArrayList;
 
-import engine.objects.PhysicObject;
-import engine.objects.GameObject;
+import objects.PhysicObject;
+import objects.GameObject;
 
 public abstract class Scene {
 

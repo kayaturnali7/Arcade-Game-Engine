@@ -1,4 +1,4 @@
-package engine.util;
+package util;
 
 public final class VectorMath {
 

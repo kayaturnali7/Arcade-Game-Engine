@@ -1,6 +1,6 @@
-package engine.geometry;
+package geometry;
 
-import engine.data.Vector2;
+import data.Vector2;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

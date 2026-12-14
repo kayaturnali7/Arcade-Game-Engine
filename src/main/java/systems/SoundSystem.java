@@ -1,6 +1,6 @@
-package engine.systems;
+package systems;
 
-import engine.data.SoundEffect;
+import data.SoundEffect;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -15,21 +15,27 @@ public class SoundSystem {
 
     private static final HashMap<String, SoundEffect> soundEffects = new HashMap<>();
 
-    public SoundSystem(){
-        File soundFolder = new File("sounds");
+    public static void loadSounds() {
+        File soundsFolder = new File("sounds");
 
-        if (!soundFolder.exists()) {
+        if (!soundsFolder.exists()) {
             System.out.println();
             System.out.println("Cannot find sounds folder.");
             System.out.println("Make sure you have a folder named 'sounds' in the root directory.");
             System.exit(0);
         }
 
-        File[] soundFiles = soundFolder.listFiles();
-        for (File file : soundFiles) {
-            SoundEffect soundEffect = new SoundEffect(file);
+        File[] sounds = soundsFolder.listFiles();
+        if (sounds == null) {
+            System.out.println();
+            System.out.println("'sounds' folder does not exist.");
+            System.exit(0);
+        }
 
+        for (File file : sounds) {
+            SoundEffect soundEffect = new SoundEffect(file);
             String label = soundEffect.label;
+
             soundEffects.put(label, soundEffect);
         }
     }

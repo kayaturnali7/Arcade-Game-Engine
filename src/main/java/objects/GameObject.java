@@ -1,7 +1,7 @@
-package engine.objects;
+package objects;
 
-import engine.systems.Scene;
-import engine.systems.SceneManager;
+import systems.Scene;
+import systems.SceneManager;
 
 import java.awt.Graphics2D;
 

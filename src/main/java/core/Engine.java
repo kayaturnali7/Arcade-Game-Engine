@@ -1,10 +1,10 @@
-package engine.core;
+package core;
 
 import javax.swing.JFrame;
 
-import engine.systems.Scene;
-import engine.systems.SceneManager;
-import engine.systems.SoundSystem;
+import systems.Scene;
+import systems.SceneManager;
+import systems.SoundSystem;
 
 import java.awt.Canvas;
 import java.awt.Color;
@@ -16,42 +16,33 @@ import java.lang.reflect.InvocationTargetException;
 
 public class Engine extends Canvas implements Runnable {
 
-    private final SceneManager sceneManager;
-
-    public static int CURRENT_FPS;
-    public static final int FPS = 60;
-
+    private SceneManager sceneManager;
     private final JFrame frame;
 
-    public Engine() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-        new SoundSystem();
+    public static int CURRENT_FPS;
+
+    public static final int TICK_RATE = 60;
+    public static final int FPS = TICK_RATE;
+
+    public Engine() {
+        SoundSystem.loadSounds();
 
         File sceneFolder = new File("src\\scenes");
-
         if (!sceneFolder.exists()) {
             System.out.println();
             System.out.println("Cannot find scenes folder.");
-            System.out.println("Make sure you have a folder named 'scenes' in the root directory.");
+            System.out.println("Make sure you have a folder named 'scenes' in the src directory.");
             System.exit(0);
         }
 
-        File[] sceneList = sceneFolder.listFiles();
-        int numScenes = sceneList.length;
-
-        Scene[] scenes = new Scene[numScenes];
-
-        for (int i = 0; i<numScenes; i++) {
-            String className = sceneList[i].getName();
-            int periodIndex = className.indexOf(".");
-            className = className.substring(0,periodIndex);
-            System.out.println(className);
-
-            Scene scene = (Scene) Class.forName(className).getDeclaredConstructor().newInstance();
-            scenes[i] = scene;
+        File[] scenes = sceneFolder.listFiles();
+        if (scenes == null) {
+            System.out.println();
+            System.out.println("'scenes' folder does not exist.");
+            System.exit(0);
         }
 
-
-        sceneManager = new SceneManager(scenes);
+        loadScenes(scenes);
         Scene currentScene = sceneManager.getCurrentScene();
 
         Input input = new Input();
@@ -84,7 +75,7 @@ public class Engine extends Canvas implements Runnable {
         long lastTime = System.nanoTime();
         long lastTimer = System.currentTimeMillis();
 
-        double ns = (double) 1_000_000_000 / FPS;
+        double ns = (double) 1_000_000_000 / TICK_RATE;
         double delta = 0;
         int frames = 0;
 
@@ -95,17 +86,16 @@ public class Engine extends Canvas implements Runnable {
             lastTime = now;
 
             while (delta >= 1) {
-
                 sceneManager.update();
                 delta--;
             }
 
             render(bs);
+
             frames++;
 
             while (System.currentTimeMillis() - lastTimer > 1000) {
                 CURRENT_FPS = frames;
-                System.out.println("FPS: " + CURRENT_FPS);
                 lastTimer += 1000;
                 frames = 0;
             }
@@ -124,5 +114,30 @@ public class Engine extends Canvas implements Runnable {
 
         g2d.dispose();
         bs.show();
+    }
+
+    private void loadScenes(File[] files) {
+        int len = files.length;
+
+        Scene[] scenes = new Scene[len];
+
+        for (int i = 0; i<len; i++) {
+            try {
+                String className = files[i].getName();
+                int p = className.indexOf(".");
+
+                className = className.substring(0,p);
+                className = "scenes." + className;
+
+                Scene scene = (Scene) Class.forName(className).getDeclaredConstructor().newInstance();
+                scenes[i] = scene;
+
+            } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
+                     InvocationTargetException | NoSuchMethodException | ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        sceneManager = new SceneManager(scenes);
     }
 }

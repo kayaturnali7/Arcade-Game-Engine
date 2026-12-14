@@ -1,6 +1,6 @@
-package engine.data;
+package data;
 
-import engine.util.MathUtil;
+import util.MathUtil;
 
 public class Vector2 {
 

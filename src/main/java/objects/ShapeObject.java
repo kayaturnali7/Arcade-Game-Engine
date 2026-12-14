@@ -1,8 +1,8 @@
-package engine.objects;
+package objects;
 
-import engine.geometry.Shape;
-import engine.data.Vector2;
-import engine.systems.Scene;
+import geometry.Shape;
+import data.Vector2;
+import systems.Scene;
 
 import java.awt.Graphics2D;
 

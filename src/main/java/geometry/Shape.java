@@ -1,10 +1,7 @@
-package engine.geometry;
+package geometry;
 
-import engine.data.Vector2;
-import engine.util.VectorMath;
-
-import java.awt.Color;
-import java.util.Arrays;
+import data.Vector2;
+import util.VectorMath;
 
 public class Shape {
     private final int[][] baseVertices;

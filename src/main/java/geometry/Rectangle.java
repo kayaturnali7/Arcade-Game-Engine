@@ -1,8 +1,6 @@
-package engine.geometry;
+package geometry;
 
-import engine.data.Vector2;
-
-import java.awt.Color;
+import data.Vector2;
 
 public class Rectangle extends Shape {
     protected final int width;

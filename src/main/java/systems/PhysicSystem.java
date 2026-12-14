@@ -1,9 +1,9 @@
-package engine.systems;
+package systems;
 
-import engine.objects.PhysicObject;
-import engine.geometry.AABB;
-import engine.geometry.Shape;
-import engine.util.MathUtil;
+import objects.PhysicObject;
+import geometry.AABB;
+import geometry.Shape;
+import util.MathUtil;
 
 import java.util.ArrayList;
 
