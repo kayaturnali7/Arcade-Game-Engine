@@ -13,11 +13,12 @@ public abstract class PhysicObject extends ShapeObject{
     }
     
     @Override 
-    public void update() {
-        onUpdate();
+    public void update(double delta) {
+        onUpdate(delta);
 
-        velocity.add(acceleration);
-        position.add(velocity);
+        velocity.add(acceleration.getScaled(delta));
+        position.add(velocity.getScaled(delta));
+
         acceleration.set(0,0);
 
         shape.update(position, rotation);

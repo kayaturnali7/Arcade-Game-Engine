@@ -23,8 +23,8 @@ public abstract class ShapeObject extends GameObject {
     public abstract void draw(Graphics2D g2d);
 
     @Override
-    public void update() {
-        onUpdate();
+    public void update(double delta) {
+        onUpdate(delta);
         if (shape != null) shape.update(position, rotation);
         rotation %= 360;
     }

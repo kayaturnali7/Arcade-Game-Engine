@@ -15,8 +15,12 @@ public class SoundSystem {
 
     private static final HashMap<String, SoundEffect> soundEffects = new HashMap<>();
 
-    public static void loadSounds() {
-        File soundsFolder = new File("sounds");
+    public SoundSystem() {
+
+    }
+
+    public static void loadSounds(String path) {
+        File soundsFolder = new File(path);
 
         if (!soundsFolder.exists()) {
             System.out.println();

@@ -1,6 +1,8 @@
 package objects;
 
-import core.Window;
+import core.Engine;
+
+import java.awt.Graphics2D;
 
 public class Timer {
 
@@ -23,7 +25,7 @@ public class Timer {
             finished = true;
             started = false;
         } else {
-            tick -= Window.TICK_RATE;
+            tick -= Engine.TICK;
 
         }
     }

@@ -13,60 +13,14 @@ import java.awt.image.BufferStrategy;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 
-
-public class Window extends Canvas implements Runnable {
+public class Engine extends Canvas implements Runnable {
 
     private SceneManager sceneManager;
-    private final JFrame frame;
+    private JFrame window;
 
-    public static int CURRENT_FPS;
-
-    public static final int TICK_RATE = 60;
-    public static final int FPS = TICK_RATE;
-
-    public Window() {
-        SoundSystem.loadSounds();
-
-        File sceneFolder = new File("src\\scenes");
-        if (!sceneFolder.exists()) {
-            System.out.println();
-            System.out.println("Cannot find scenes folder.");
-            System.out.println("Make sure you have a folder named 'scenes' in the src directory.");
-            System.exit(0);
-        }
-
-        File[] scenes = sceneFolder.listFiles();
-        if (scenes == null) {
-            System.out.println();
-            System.out.println("'scenes' folder does not exist.");
-            System.exit(0);
-        }
-
-        loadScenes(scenes);
-        Scene currentScene = sceneManager.getCurrentScene();
-
-        Input input = new Input();
-        this.addMouseListener(input);
-        this.addKeyListener(input);
-        this.setPreferredSize(currentScene.dimension);
-        this.setFocusable(true);
-
-        frame = new JFrame();
-
-
-
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-
-        frame.setTitle(currentScene.title);
-        frame.add(this);
-
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-
-
-    }
+    public static final int TICK = 60;
+    public static final double DT = 1.0 / TICK;
+    private static int FPS = 0;
 
     @Override
     public void run() {
@@ -76,7 +30,7 @@ public class Window extends Canvas implements Runnable {
         long lastTime = System.nanoTime();
         long lastTimer = System.currentTimeMillis();
 
-        double ns = (double) 1_000_000_000 / TICK_RATE;
+        double ns = (double) 1_000_000_000 / TICK;
         double delta = 0;
         int frames = 0;
 
@@ -86,9 +40,11 @@ public class Window extends Canvas implements Runnable {
             delta += (now - lastTime) / ns;
             lastTime = now;
 
+
             while (delta >= 1) {
-                sceneManager.update();
+                sceneManager.update(DT);
                 delta--;
+
             }
 
             render(bs);
@@ -96,7 +52,7 @@ public class Window extends Canvas implements Runnable {
             frames++;
 
             while (System.currentTimeMillis() - lastTimer > 1000) {
-                CURRENT_FPS = frames;
+                FPS = frames;
                 lastTimer += 1000;
                 frames = 0;
             }
@@ -117,20 +73,60 @@ public class Window extends Canvas implements Runnable {
         bs.show();
     }
 
-    private void loadScenes(File[] files) {
-        int len = files.length;
+    public void load() {
+        Scene currentScene = sceneManager.getCurrentScene();
 
+        Input input = new Input();
+        this.addMouseListener(input);
+        this.addKeyListener(input);
+        this.setPreferredSize(currentScene.dimension);
+        this.setFocusable(true);
+
+        window = new JFrame();
+
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        window.setResizable(false);
+
+        window.setTitle(currentScene.title);
+        window.add(this);
+
+        window.pack();
+        window.setLocationRelativeTo(null);
+        window.setVisible(true);
+    }
+
+    public void loadSounds(String path) {
+        SoundSystem.loadSounds(path);
+    }
+
+    public void loadScenes(String path) {
+        File sceneFolder = new File(path);
+
+        if (!sceneFolder.exists()) {
+            System.out.println("Cannot find scenes folder.");
+            System.out.println("Make sure you have the correct path.");
+            System.exit(0);
+        }
+
+        File[] scenesList = sceneFolder.listFiles();
+        if (scenesList == null) {
+            System.out.println("Scenes folder does not exist.");
+            System.exit(0);
+        }
+
+        int len = scenesList.length;
         Scene[] scenes = new Scene[len];
 
         for (int i = 0; i<len; i++) {
             try {
-                String className = files[i].getName();
+                String className = scenesList[i].getName();
                 int p = className.indexOf(".");
 
                 className = className.substring(0,p);
                 className = "scenes." + className;
 
                 Scene scene = (Scene) Class.forName(className).getDeclaredConstructor().newInstance();
+
                 scenes[i] = scene;
 
             } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
@@ -145,5 +141,9 @@ public class Window extends Canvas implements Runnable {
     public void start() {
         Thread runLoop = new Thread(this);
         runLoop.start();
+    }
+
+    public int getFPS() {
+        return FPS;
     }
 }

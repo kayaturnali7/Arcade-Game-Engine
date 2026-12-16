@@ -51,6 +51,12 @@ public class Vector2 {
         this.y *= amount;
     }
 
+    public Vector2 getScaled(double amount) {
+        double x = this.x * amount;
+        double y = this.y *amount;
+        return new Vector2(x,y);
+    }
+
     public double magnitude() {
         return Math.sqrt((x*x) + (y*y) );
     }

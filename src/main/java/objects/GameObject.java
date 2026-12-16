@@ -1,5 +1,6 @@
 package objects;
 
+import core.Engine;
 import systems.Scene;
 import systems.SceneManager;
 
@@ -8,14 +9,12 @@ import java.awt.Graphics2D;
 public abstract class  GameObject {
 
     public final Scene scene;
-    public final SceneManager sceneManager;
 
     public final String identity;
     private boolean active = true;
 
     public GameObject(Scene scene){
         this.scene = scene;
-        sceneManager = scene.getSceneManager();
 
         String className = this.getClass().getName();
         int index = 0;
@@ -27,17 +26,15 @@ public abstract class  GameObject {
 
     public GameObject(Scene scene, String identity){
         this.scene = scene;
-        sceneManager = scene.getSceneManager();
-
         this.identity = identity;
     }
 
-    public void update(){    
-        onUpdate();
+    public void update(double delta){
+        onUpdate(delta);
     }
 
     public abstract void draw(Graphics2D g2d);
-    protected abstract void onUpdate();
+    protected abstract void onUpdate(double delta);
     protected abstract void onDestroy();
 
     public boolean isActive(){

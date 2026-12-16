@@ -50,11 +50,11 @@ public abstract class Scene {
         physicObjects.removeIf(physicObject -> !physicObject.isActive());
     }
 
-    public void update(){
+    public void update(double delta){
         onUpdate();
 
         for (GameObject gameObject : gameObjects) {
-            gameObject.update();
+            gameObject.update(delta);
         }
 
         updateLists();
@@ -92,5 +92,5 @@ public abstract class Scene {
     }
 
     public void setSceneManager(SceneManager manager) {if (sceneManager == null) sceneManager = manager;}
-    public SceneManager getSceneManager(){return sceneManager;}
+
 }
