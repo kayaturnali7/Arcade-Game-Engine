@@ -74,19 +74,19 @@ public class Engine extends Canvas implements Runnable {
     }
 
     public void load() {
-        Scene currentScene = sceneManager.getCurrentScene();
-
         Input input = new Input();
         this.addMouseListener(input);
         this.addKeyListener(input);
-        this.setPreferredSize(currentScene.dimension);
-        this.setFocusable(true);
+        this.addMouseMotionListener(input);
+        this.addMouseWheelListener(input);
 
         window = new JFrame();
-
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
 
+        Scene currentScene = sceneManager.getCurrentScene();
+        this.setPreferredSize(currentScene.dimension);
+        this.setFocusable(true);
         window.setTitle(currentScene.title);
         window.add(this);
 
